@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN" data-base-path="{{base_path}}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华南退货分析报告阅知</title><link rel="stylesheet" href="{{base_path}}/view.css"><script defer src="{{base_path}}/view.js"></script></head>
+<body><header><div class="wrap masthead"><div><h1>华南退货分析报告阅知</h1><p>经营例会　11 月 9 日至 22 日　·　模拟 OA</p></div>
+<div class="controls"><button id="refresh">刷新</button><p id="connection" role="status">正在读取</p></div></div></header>
+<main class="wrap"><p id="error" hidden role="alert"></p><section id="cases" aria-label="报告与收件人" aria-live="polite"></section></main>
+<template id="card"><article class="case"><div class="case-heading"><h2></h2><span class="status"></span></div>
+<dl class="record"><div><dt>数据快照</dt><dd data-key="asof"></dd></div><div><dt>OA 通知</dt><dd data-key="notice"></dd></div></dl>
+<p class="empty" hidden>等待云端工作流生成报告</p><section class="filled" hidden><div class="plan"><h3>报告结论</h3><p data-key="finding"></p></div><p class="next" data-key="caveat"></p><a class="report-link">下载 Word 报告</a><section class="audit"><h3>管理人员阅知情况</h3><div data-key="people"></div></section></section>
+</article></template></body></html>

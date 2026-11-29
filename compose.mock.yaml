@@ -1,0 +1,33 @@
+name: bisheng-agentops-demo
+
+services:
+  retail-demo:
+    build: ./mock-server
+    command:
+      - python
+      - run.py
+      - --host
+      - 0.0.0.0
+      - --data-dir
+      - /state
+      - --report-origin
+      - ${DEMO_REPORT_ORIGIN:-http://127.0.0.1:18781}
+    ports:
+      - "${DEMO_BIND_ADDRESS:-127.0.0.1}:${DEMO_REPORT_PORT:-18781}:18781"
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:18781/healthz', timeout=2)"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    volumes:
+      - mock-state:/state
+    networks:
+      - bisheng
+
+volumes:
+  mock-state:
+
+networks:
+  bisheng:
+    external: true
+    name: ${BISHENG_NETWORK_NAME:-bisheng-network}

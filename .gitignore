@@ -1,0 +1,25 @@
+# 本机运行状态、虚拟环境和日志
+.runtime/
+local-run/
+demo-workspace/
+.venv/
+__pycache__/
+*.py[cod]
+*.log
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+.DS_Store
+dist/
+
+# 本机覆盖配置与凭据
+.env
+.env.*
+!.env.example
+*.local.*
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+*reader-controls*.json

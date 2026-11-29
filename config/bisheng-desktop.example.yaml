@@ -1,0 +1,5 @@
+# BISHENG v3.0.2 的配置片段。合并到上游 docker/bisheng/config/config.yaml，
+# 保留其他现有配置。该地址须与桌面客户端填写的企业地址一致，不接路径。
+dsh:
+  enabled: true
+  platform_public_url: http://127.0.0.1:3001

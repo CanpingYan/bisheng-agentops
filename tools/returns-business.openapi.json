@@ -1,0 +1,204 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "零售归因｜经营数据、Word 与 OA 阅知",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://host.docker.internal:18781"
+    }
+  ],
+  "paths": {
+    "/analysis/evidence": {
+      "post": {
+        "operationId": "ret_analysis_evidence",
+        "description": "核对经营口径、原因码、CRM 与门店证据",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string",
+                    "description": "区域"
+                  },
+                  "base_week": {
+                    "type": "string",
+                    "description": "基准周起始日"
+                  },
+                  "current_week": {
+                    "type": "string",
+                    "description": "本期周起始日"
+                  },
+                  "snapshot": {
+                    "type": "string",
+                    "description": "数据快照（early、reconciled）"
+                  }
+                },
+                "required": [
+                  "region",
+                  "base_week",
+                  "current_week",
+                  "snapshot"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "本机数据工具回执"
+          }
+        }
+      }
+    },
+    "/reports/word": {
+      "post": {
+        "operationId": "ret_analysis_word",
+        "description": "生成有来源及贡献表的 Word 报告",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string",
+                    "description": "区域"
+                  },
+                  "base_week": {
+                    "type": "string",
+                    "description": "基准周起始日"
+                  },
+                  "current_week": {
+                    "type": "string",
+                    "description": "本期周起始日"
+                  },
+                  "snapshot": {
+                    "type": "string",
+                    "description": "数据快照（early、reconciled）"
+                  },
+                  "model_json": {
+                    "type": "string",
+                    "description": "模型撰写的报告内容"
+                  },
+                  "policy_chunks": {
+                    "type": "string",
+                    "description": "召回的制度原文"
+                  }
+                },
+                "required": [
+                  "region",
+                  "base_week",
+                  "current_week",
+                  "snapshot",
+                  "model_json",
+                  "policy_chunks"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "本机数据工具回执"
+          }
+        }
+      }
+    },
+    "/oa/distribute": {
+      "post": {
+        "operationId": "ret_analysis_distribute",
+        "description": "将已生成的报告分送给两位管理人员",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string",
+                    "description": "区域"
+                  },
+                  "base_week": {
+                    "type": "string",
+                    "description": "基准周起始日"
+                  },
+                  "current_week": {
+                    "type": "string",
+                    "description": "本期周起始日"
+                  },
+                  "snapshot": {
+                    "type": "string",
+                    "description": "数据快照（early、reconciled）"
+                  }
+                },
+                "required": [
+                  "region",
+                  "base_week",
+                  "current_week",
+                  "snapshot"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "本机数据工具回执"
+          }
+        }
+      }
+    },
+    "/oa/status": {
+      "post": {
+        "operationId": "ret_analysis_status",
+        "description": "读取模拟 OA 管理人员阅知状态",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string",
+                    "description": "区域"
+                  },
+                  "base_week": {
+                    "type": "string",
+                    "description": "基准周起始日"
+                  },
+                  "current_week": {
+                    "type": "string",
+                    "description": "本期周起始日"
+                  },
+                  "snapshot": {
+                    "type": "string",
+                    "description": "数据快照（early、reconciled）"
+                  }
+                },
+                "required": [
+                  "region",
+                  "base_week",
+                  "current_week",
+                  "snapshot"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "本机数据工具回执"
+          }
+        }
+      }
+    }
+  }
+}

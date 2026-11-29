@@ -1,0 +1,8 @@
+manifest_version: 2
+delivery:
+  mode: bundle
+name: 华南退货分析报告阅知
+slug: returns-analysis
+runtime: python3.11
+port: 8080
+description: 查看阶段与正式分析报告、下载 Word 原件并核对管理岗位的 OA 阅读回执

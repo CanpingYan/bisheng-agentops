@@ -1,0 +1,89 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "零售问数｜可视化和数据回退",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://host.docker.internal:18784"
+    }
+  ],
+  "paths": {
+    "/retail-visual/fetch": {
+      "post": {
+        "operationId": "fetch_retail_visual_indicators",
+        "description": "带超时保护的经营聚合查询",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "question",
+                  "history"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "description": "question"
+                  },
+                  "history": {
+                    "type": "string",
+                    "description": "history"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "数据状态封套或 Markdown 表示"
+          }
+        }
+      }
+    },
+    "/retail-visual/present": {
+      "post": {
+        "operationId": "present_retail_visual_indicators",
+        "description": "校验图表方案并输出严格 JSON",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "fetched",
+                  "proposal",
+                  "question"
+                ],
+                "properties": {
+                  "fetched": {
+                    "type": "string",
+                    "description": "fetched"
+                  },
+                  "proposal": {
+                    "type": "string",
+                    "description": "proposal"
+                  },
+                  "question": {
+                    "type": "string",
+                    "description": "question"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "数据状态封套或 Markdown 表示"
+          }
+        }
+      }
+    }
+  }
+}

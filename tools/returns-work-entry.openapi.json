@@ -1,0 +1,75 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "经营例会｜调查退货原因并出报告",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://bisheng.example.invalid"
+    }
+  ],
+  "security": [
+    {
+      "ApiKeyAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "Authorization"
+      }
+    }
+  },
+  "paths": {
+    "/api/v2/workflow/invoke": {
+      "post": {
+        "operationId": "analyze_retail_returns_and_deliver_report",
+        "description": "调查经营例会里退货率上升的原因，生成 Word 分析报告并分送给管理人员阅知。先调用本工具，参数 {\"workflow_id\":\"__WORKFLOW_ID__\",\"stream\":false}。收到 input 事件后立刻再调一次，沿用上述参数，带回 data.session_id 和该事件的 message_id（整数），并传 input={\"input_analysis_period\":{\"region\":\"从材料读取的区域\",\"base_week\":\"基准周起始日\",\"current_week\":\"本期周起始日\",\"snapshot\":\"reconciled\"}}。日期格式 YYYY-MM-DD。常规业务分析使用已核对数据；仅在用户要求早间快照时用 early。收到 REPORT_DELIVERED 后，取 output_schema.message 中实际的 report_url，作为可下载的 Word 链接交付。随后如用户要求把分析加到 PPT，下载这份 Word，依据报告更新原稿。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "workflow_id",
+                  "stream"
+                ],
+                "properties": {
+                  "workflow_id": {
+                    "type": "string",
+                    "description": "固定填写 __WORKFLOW_ID__。"
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "description": "固定填写 false。首次调用仅需 workflow_id 和 stream。"
+                  },
+                  "session_id": {
+                    "type": "string",
+                    "description": "开始时省略。续办时复用同一工作流会话 ID。"
+                  },
+                  "message_id": {
+                    "type": "integer",
+                    "description": "续办时传上一回执等待事件的 message_id 数字。"
+                  },
+                  "input": {
+                    "type": "object",
+                    "description": "首次省略。遇到 input 事件，立即用该回执的 session_id、message_id 再调用本工具；input 形如 {\"input_analysis_period\":{\"region\":\"区域\",\"base_week\":\"YYYY-MM-DD\",\"current_week\":\"YYYY-MM-DD\",\"snapshot\":\"reconciled\"}}。使用材料中的两个周起始日。常规调查默认用已核对的 reconciled，明确要求早间快照才用 early。收到 REPORT_DELIVERED 后，读取 output_schema.message 内的 report_url 即可交付。另有查询阅知进度的请求时，才在原会话提交 {等待事件的node_id:{\"output_result\":\"check_read\"}}。"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "工作流事件与会话 ID"
+          }
+        }
+      }
+    }
+  }
+}
