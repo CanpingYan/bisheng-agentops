@@ -1,5 +1,6 @@
 # 本机运行状态、虚拟环境和日志
 .runtime/
+.bisheng/
 local-run/
 demo-workspace/
 .venv/

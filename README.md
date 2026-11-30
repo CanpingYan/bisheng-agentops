@@ -1,6 +1,6 @@
 # BISHENG AgentOps 端云协同实战
 
-《如何构建端云协同的企业级 Agent 平台？DSH × BISHENG 3.0 开源方案实战》的配套仓库。用一份零售经营例会 PPT 串起三个场景。员工在 Chat 中用云端应用问数，把指标交给桌面 Work 出稿，在同一 Work 会话中发起云端退货调查、下载 Word、补写 PPT。管理员可以进一步验证授权、模型用量、应用与技能升级，团队也可以用 Vibe App 查看报告和阅知状态。
+《如何构建端云协同的企业级 Agent 平台？DSH × BISHENG 3.0 开源方案实战》的配套仓库。用一份零售经营例会 PPT 串起三个场景。员工在 Chat 中用云端应用问数，把指标交给桌面 Work 出稿，在同一 Work 会话中发起云端退货调查、下载 Word、补写 PPT。管理员可以进一步验证授权、模型用量、应用与技能升级，也可以通过 Vibe App《我的审查》体验按当前访问者查询模拟 OA 待阅事项。
 
 本文对应 BISHENG 服务端 **v3.0.2**、基于 DSH Desktop 的 BISHENG 企业客户端 **v1.3.0**。本仓库的经营指标、工单、门店复测、归因制度和 OA 身份均为合成材料。示例的接口与文件运行在自己的测试环境中。
 
@@ -12,7 +12,7 @@
 | [tools/](tools/) | 零售问数、退货归因和 Work 调用入口的 OpenAPI |
 | [knowledge/](knowledge/) · [skills/](skills/) | 合成的退货分析制度，及可选的企业汇报规范技能 |
 | [mock-server/](mock-server/) · [compose.mock.yaml](compose.mock.yaml) | 合成经营数据、退货证据、Word 报告、模拟 OA 和运行配置 |
-| [vibe-app/](vibe-app/) | 只读报告阅知看板与托管清单 |
+| [vibe-app/](vibe-app/) | 《我的审查》只读 OA 收件箱、内置模拟接口和托管清单 |
 | [examples/](examples/) | 本地走访纪要，及同一轮实测的四页首稿、Word、五页更新稿 |
 | [config/](config/) | BISHENG 企业客户端接入配置片段 |
 
@@ -63,7 +63,7 @@
    | --- | --- | --- |
    | BISHENG 后端及 Worker | `http://retail-demo:18784` | 问数适配器。原始经营服务使用 18770，由适配器内部调用 |
    | BISHENG 后端及 Worker | `http://retail-demo:18781` | 取证、Word、模拟 OA |
-   | 同机桌面客户端及本地 Vibe App | `http://127.0.0.1:18781` | Word 下载和看板数据 |
+   | 同机桌面客户端 | `http://127.0.0.1:18781` | Word 下载 |
 
    桌面与模拟服务分机时，将 `DEMO_REPORT_ORIGIN` 改成桌面可访问的报告源，在测试网络内配置防火墙或反向代理后重启 mock。Docker 里的 `retail-demo` 是容器 DNS 名，桌面下载使用独立地址。如果宿主端口 18781 已被占用，同时更新 `DEMO_REPORT_PORT` 和 `DEMO_REPORT_ORIGIN`。
 
@@ -150,7 +150,7 @@ python mock-server/run.py --host 127.0.0.1 --report-origin http://127.0.0.1:1878
 
 4. 验收四页变五页，新第 4 页的可编辑贡献表显示 **商品功能 +3.00、未编码 +0.82、物流破损 +0.32、色差 −0.14 个百分点**，合计 **+4.00**。工单和门店复测支持一条批次抽样线索。整批缺陷率与制造根因仍待核实。报告编号在新增页的页脚或备注可追溯。 [Word 示例](<examples/results/华南退货率上升原因分析报告.docx>) · [五页更新稿示例](<examples/results/零售经营例会-调查更新稿.pptx>)
 5. 要验收条件分支，在应用中心直接运行调查工作流，用华南区、基线周 `2026-11-09`、本期周 `2026-11-16`。分别选择 `early` 和 `reconciled`。前者因原因编码与独立复测不足出阶段报告，后者命中制度后出正式报告。两个分支均可下载 Word。
-6. 工作流在测试 OA 发出**阅知**记录。用下面命令让两位合成角色确认阅读，再在持有原云端会话的 Work 中查询，或在 Vibe App 刷新。相同地区、周与快照会复用已交付的文档及 OA 通知。
+6. 工作流在测试 OA 发出**阅知**记录。用下面命令让两位合成角色确认阅读，再在持有原云端会话的 Work 中查询。相同地区、周与快照会复用已交付的文档及 OA 通知。
 
    ```bash
    docker compose -f compose.mock.yaml exec retail-demo python oa_read.py \
@@ -166,17 +166,35 @@ python mock-server/run.py --host 127.0.0.1 --report-origin http://127.0.0.1:1878
 3. **应用升级。** 在同一个零售问数应用内另存版本，给试验副本的开场文字增加版本标识。运行相同的问题，确认预览及结果，再上线新版本，从原应用卡片重开会话确认。调查工具绑定的是工作流应用 ID。同一应用内升级时可用原工具入口回归。
 4. **技能升级。** 导入可选的 [汇报规范](skills/retail-review/SKILL.md) 并授权给两个测试账号。保留原技能，编辑汇报要求后保存，分别以两个账号刷新技能列表并核对内容。PPT 更新时让 Work 读取该规范，核对新页注明报告编号。
 
-## 10. 用 Vibe App 共享报告和模拟 OA 阅知状态
+## 10. 体验 Vibe App《我的审查》
 
-1. 先完成步骤 8 的两个快照，生成两份报告。随后在仓库根目录执行。
+1. 打开 [应用源码](vibe-app/)。应用名为《我的审查》，slug 为 `my-reviews`，对应本机实测的 `vibe-my-reviews`。它用 BISHENG 注入的租户和访问者身份查询内置的模拟 OA，支持按报告单、审批单筛选并查看详情。审批单是待阅样例，页面仅提供查看操作。
+
+2. 准备 Python 3.11 和 BISHENG CLI。CLI 可按本机平台的安装指引操作，示例地址为 `http://127.0.0.1:3001/api/v1/dev-toolkit/install-guide.md`。在 BISHENG 后台为试用服务账号开通相应权限，提交托管应用时需要 `app:manage` scope。在终端登录，按交互提示输入该账号的密钥。
 
    ```bash
-   python3 vibe-app/main.py --host 127.0.0.1 --port 18782
+   bisheng login http://127.0.0.1:3001
    ```
 
-2. 打开 `http://127.0.0.1:18782/`。页面从模拟服务的 `/dashboard` 读阶段、正式报告和阅知进度，并代理下载 Word。若 mock 使用其他地址，传 `--reports-data-url http://你的测试服务:端口/dashboard`。
-3. 已安装官方 BISHENG CLI 时，可运行 `bisheng deploy --dry-run --no-agents-note ./vibe-app`，检查 [清单](vibe-app/bisheng-app.yaml) 和打包文件。本例验证到本机运行、两份报告下载和本地打包预检。
-4. 若另行部署到企业应用工场，由管理员按部署文档准备 `app-runtime`、平台入口与发布身份，让运行容器只访问所需测试服务。部署前将看板的报告数据源改成运行容器可达的地址。上线及可见范围在应用管理和审批中配置。 [应用工场部署说明](https://github.com/dataelement/bisheng/blob/v3.0.2/docs/architecture/14-app-factory-deployment.md)
+3. 在仓库根目录启动本地预览，并打开 `http://127.0.0.1:18782/apps/my-reviews/`。预览中的服务账号映射到合成的华南区域经理，样例收件箱有一份批次核查审批单和一份退货分析报告。打开报告可核对退货率 **6% → 10%**、上升 **4 个百分点**。
+
+   ```bash
+   bisheng dev ./vibe-app --port 18782
+   ```
+
+   应用启动时会在进程内拉起 [模拟 OA 接口](vibe-app/mock_oa.py)。这里的待阅列表是独立样本，可跳过步骤 3 和步骤 8 直接预览。租户和用户的匹配规则也在该文件中。托管后，实际访问者的身份由 BISHENG 注入，使用被授权的企业用户通过平台入口打开应用。
+
+4. 用官方 CLI 检查 [托管清单](vibe-app/bisheng-app.yaml) 和源码包。
+
+   ```bash
+   bisheng deploy --dry-run --no-agents-note ./vibe-app
+   ```
+
+5. 如需让同事从 Web 应用广场打开，由管理员先按部署说明启用 `app-runtime` 并配置应用入口，再提交应用并走平台发布审批。审批上线后，给试用岗位授予应用使用权，在 Web 工作台「发现广场 → 应用」打开《我的审查》。仓库采用源码包交付，部署时由目标平台构建运行环境。应用容器入口通过平台代理访问，代理负责注入可信的访问者身份。[应用工场部署说明](https://github.com/dataelement/bisheng/blob/v3.0.2/docs/architecture/14-app-factory-deployment.md)
+
+   ```bash
+   bisheng deploy --wait ./vibe-app
+   ```
 
 ## 11. 常见复现问题
 
@@ -186,5 +204,6 @@ python mock-server/run.py --host 127.0.0.1 --report-origin http://127.0.0.1:1878
 | 工具返回网络错误 | 在 BISHENG 所在网络验证服务地址。官方 Compose 的平台容器调用 `retail-demo`，桌面下载调用 `DEMO_REPORT_ORIGIN` |
 | 导入后节点失效或条件分支为空 | 用本实例临时画布重跑绑定脚本，导入绑定后的文件，检查两条画布的模型下拉、文档库以及节点变量 |
 | Work 发现调查工具但调用失败 | 检查工具里的工作流 ID、鉴权类型、密钥 scope、目标工作流上线状态、服务账号资源权限和员工工具权限 |
-| Word 下载 404，或 Vibe App 没显示报告 | 先完成调查分支并拿到报告号，核对当前 mock 状态目录与客户端访问的报告源。Word 未生成前看板只能显示空状态 |
+| Work 下载 Word 返回 404 | 先完成调查分支并拿到报告号，核对业务 mock 的状态目录及桌面可访问的报告源 |
+| 《我的审查》提示登录，或待阅列表为空 | 本地从 `bisheng dev` 的代理地址打开。托管后用获授权的企业用户从平台入口进入，并核对 `mock_oa.py` 中的模拟租户和访问者匹配规则 |
 | 数字能对上，但更新稿版式不同 | 给 Work 原来的 PPT 和本轮 Word，要求直接沿用第 3 页母版，保持原四页内容，并重新核对新增页里的正负号 |
