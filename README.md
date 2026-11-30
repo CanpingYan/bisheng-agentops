@@ -208,8 +208,10 @@ python mock-server/run.py --host 127.0.0.1 --report-origin http://127.0.0.1:1878
 | 《我的审查》提示登录，或待阅列表为空 | 本地从 `bisheng dev` 的代理地址打开。托管后用获授权的企业用户从平台入口进入，并核对 `mock_oa.py` 中的模拟租户和访问者匹配规则 |
 | 数字能对上，但更新稿版式不同 | 给 Work 原来的 PPT 和本轮 Word，要求直接沿用第 3 页母版，保持原四页内容，并重新核对新增页里的正负号 |
 
-## 交流微信
+<a name="交流微信"></a>
 
-项目交流可扫码添加微信「秋山墨客」。
+## 学习资源与交流
 
-<img src="docs/images/wechat-contact.png" width="320" alt="秋山墨客的微信二维码">
+| BISHENG 官方学习资源 | 项目交流微信 · 秋山墨客 |
+| :---: | :---: |
+| <img src="docs/images/bisheng-learning-qr.png" width="245" alt="BISHENG 官方学习资源二维码"> | <img src="docs/images/wechat-contact.png" width="300" alt="秋山墨客的微信二维码"> |
